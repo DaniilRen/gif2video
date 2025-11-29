@@ -25,8 +25,6 @@ class Convertor:
         'AVC1': '.mp4'
     }
 
-
-
     def __init__(self, input_filename: str, output_filename: str, _format: str | Sequence[str]='mp4v', fps: int=20) -> None:
         self.input_filename = input_filename
         self.output_filename = output_filename
@@ -39,8 +37,7 @@ class Convertor:
         self.frames: List[np.ndarray] = []
         self.cap = cv2.VideoCapture(self.input_filename)
         if not self.cap.isOpened():
-            print("Error: Could not open GIF file.")
-            return
+            raise ValueError("cannot not open GIF file.")
 
     def get_gif_frames(self) -> str:
         while True:
@@ -54,7 +51,7 @@ class Convertor:
             self.frame_size = (width, height)
         
         self.cap.release()
-        return "got gif frames"
+        return "Success"
 
     def convert(self) -> str:
         self.get_gif_frames()
@@ -70,8 +67,9 @@ class Convertor:
             out = cv2.VideoWriter(full_output_filename, fourcc, self.fps, self.frame_size)
 
             if not out.isOpened():
-                print("! Error: Could not create VideoWriter")
-                return "failed to create writer"
+                error_msg = "! Error: Could not create VideoWriter"
+                print(error_msg)
+                return error_msg
                 
             for frame in self.frames:
                 out.write(frame)
@@ -79,7 +77,7 @@ class Convertor:
             msg = f"-> converted gif to video: '{_format}', location: {full_output_filename}"
             print(msg)
 
-        return "Done !"
+        return "Success"
 
 
 # Example usage

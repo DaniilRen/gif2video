@@ -1,7 +1,7 @@
 # gif2video
 
 ## Usage:
-install requirements: `cd src && pip install -r requirements.txt`
+install requirements: `cd src && pip install -r requirements.txt`  
 run main.py: `python main.py`
 
 ## Available video formats:
